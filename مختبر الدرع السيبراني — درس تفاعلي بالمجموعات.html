@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مختبر الدرع السيبراني — درس تفاعلي بالمجموعات</title>
+<meta name="claude:search" content="درس تفاعلي عن الأمن السيبراني لطالبات الصف الثالث الثانوي. تتنافس المجموعات على النقاط عبر أسئلة وبطاقات وعجلة أسئلة وتصفيق. ألوان باستيل كرتونية.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--n:#1e2a5a;--bg:#fbf9ff;--sf:#fff;--tx:#1e2a5a;--bd:#d8d2f0;--pk:#f8c8dc;--li:#d9c8f5;--sk:#bfe3f8;--mi:#c4eedb;--pe:#ffd6ba;--ye:#fff1a8;--gr:#c9f2cf;--rd:#ffd0d0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171a33;--sf:#232850;--tx:#f1efff;--bd:#3b4277;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171a33;--sf:#232850;--tx:#f1efff;--bd:#3b4277;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:Tajawal,Tahoma,Arial,sans-serif;font-size:17px;line-height:1.6}
+button{font:inherit;cursor:pointer;border:2px solid #fff;border-radius:14px;padding:8px 14px;color:var(--n);background:var(--ye);font-weight:700}
+button:active{transform:scale(.97)}
+#top{position:sticky;top:0;z-index:5;background:var(--sf);border-bottom:2px solid var(--bd);padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.g{display:flex;align-items:center;gap:6px;border-radius:14px;padding:4px 10px;color:var(--n);font-weight:700}
+.g b{font-size:22px;min-width:28px;text-align:center}.g button{padding:0 9px;font-size:18px;background:#fff8}
+.sp{flex:1}
+main{max-width:980px;margin:0 auto;padding:16px 14px 90px}
+h1{font-size:34px;margin:.2em 0}h2{font-size:26px;margin:.2em 0 .6em}
+.card{background:var(--sf);border:2px solid var(--bd);border-radius:20px;padding:14px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fc{height:150px;perspective:800px;cursor:pointer}.fc>div{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.f>div{transform:rotateY(180deg)}
+.fc span{position:absolute;inset:0;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:var(--n);backface-visibility:hidden;font-weight:700}
+.fc .b{transform:rotateY(180deg);background:#fff;border:3px solid;font-weight:400;font-size:16px}
+.opt{display:block;width:100%;margin:6px 0;text-align:right;padding:10px 14px}
+.ok{background:var(--gr)!important;border-color:#4caf50!important}.no{background:var(--rd)!important;border-color:#e57373!important}
+.msg{min-height:1.4em;color:var(--tx);font-weight:700;margin:4px 0}
+.aw{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.aw button{font-size:14px;padding:4px 10px;opacity:.55}.aw button.on{opacity:1;border-color:var(--n)}
+.w{display:inline-block;margin:3px;padding:6px 12px;background:var(--li)}
+#nav{position:fixed;bottom:0;inset-inline:0;background:var(--sf);border-top:2px solid var(--bd);display:flex;gap:8px;align-items:center;justify-content:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+select{font:inherit;padding:6px;border-radius:10px;max-width:46vw}
+#wh{width:min(300px,80vw);transition:transform 4s cubic-bezier(.15,.7,.2,1);margin:0 auto;display:block}
+.pt{width:0;height:0;border:12px solid transparent;border-top:24px solid var(--n);margin:0 auto -6px}
+.pod{display:flex;align-items:center;gap:10px;border-radius:14px;padding:8px 14px;margin:6px 0;color:var(--n);font-weight:800;font-size:20px}
+</style></head><body>
+<div id="top"></div><main id="m"></main>
+<div id="nav"><button id="nx">التالي ▶</button><select id="sel"></select><button id="pv">◀ السابق</button></div>
+<script>
+const C=['#f8c8dc','#d9c8f5','#bfe3f8','#c4eedb','#ffd6ba','#fff1a8'];
+let G=[],cur=0,AW={},ac;const $=id=>document.getElementById(id);
+const E=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+function tone(f,t,d,ty,v){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}
+function snd(k){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;
+if(k=='ok'){tone(880,t,.3,'sine',.25);tone(1320,t+.12,.4,'sine',.25)}
+else if(k=='bad')tone(140,t,.4,'sawtooth',.2)
+else if(k=='drum')for(let i=0;i<30;i++)tone(95,t+Math.pow(i/30,.8)*2.6,.15,'sine',.3)
+else if(k=='clap')for(let i=0;i<45;i++){const b=ac.createBuffer(1,1800,22050),d=b.getChannelData(0);for(let j=0;j<1800;j++)d[j]=(Math.random()*2-1)*Math.exp(-j/300);const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.5;s.buffer=b;s.connect(g);g.connect(ac.destination);s.start(t+Math.random()*2.5)}}catch(e){}}
+function bar(){const t=$('top');t.innerHTML='<b>🛡️ الدرع السيبراني</b><span class="sp"></span>';
+G.forEach((g,i)=>{const e=E(`<div class="g" style="background:${C[i]}">${g.n}<button data-d="-1">−</button><b>${g.p}</b><button data-d="1">+</button></div>`);e.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.p=Math.max(0,g.p+ +b.dataset.d);if(b.dataset.d>0)snd('ok');bar()});t.append(e)});
+if(G.length){const c=E('<button>👏 تصفيق</button>');c.onclick=()=>snd('clap');const r=E('<button>🔄 تصفير النقاط</button>');let w=0;r.onclick=()=>{if(!w){r.textContent='اضغطي للتأكيد';w=setTimeout(()=>{r.textContent='🔄 تصفير النقاط';w=0},3000)}else{clearTimeout(w);G.forEach(g=>g.p=0);AW={};bar();show(cur)}};t.append(c,r)}}
+function aw(id){const d=E('<div class="aw"><span>🏆 نقطة لـ:</span></div>');AW[id]=AW[id]||{};G.forEach((g,i)=>{const b=E(`<button style="background:${C[i]}">${g.n}</button>`);if(AW[id][i])b.className='on';b.onclick=()=>{if(AW[id][i]){AW[id][i]=0;g.p--;b.className=''}else{AW[id][i]=1;g.p++;b.className='on';snd('ok')}bar()};d.append(b)});return d}
+let qn=0;
+function Q(o){const id='q'+(qn++),el=E('<div class="card"></div>');el.append(E(`<div><b>${o.q}</b></div>`));const m=E('<div class="msg"></div>');
+if(o.o){o.o.forEach(x=>{const b=E(`<button class="opt" style="background:var(--sk)">${x[0]}</button>`);b.onclick=()=>{b.className='opt '+(x[1]?'ok':'no');m.textContent=(x[1]?'✓ ':'💡 ')+x[2];snd(x[1]?'ok':'bad')};el.append(b)})}
+else{if(o.h){const h=E('<button>💡 تلميح</button>');h.onclick=()=>m.textContent='💡 '+o.h;el.append(h,' ')}const r=E('<button style="background:var(--mi)">✅ تحقق من الإجابة</button>');r.onclick=()=>{m.textContent='✓ '+o.a;m.className='msg ok';snd('ok')};el.append(r)}
+el.append(m,aw(id));return el}
+function FC(a,i){const e=E(`<div class="fc"><div><span style="background:${a[2]||C[i%6]}">${a[0]}</span><span class="b" style="border-color:${a[2]||C[i%6]}">${a[1]}</span></div></div>`);e.onclick=()=>e.classList.toggle('f');return e}
+const grid=(a)=>{const g=E('<div class="grid"></div>');a.forEach((x,i)=>g.append(FC(x,i)));return g};
+const PH=[['١ التحليل','تحديد وتوثيق متطلبات الأمن السيبراني ليُبنى النظام بأعلى درجات الأمان.'],['٢ التصميم','دمج الأمن مع التصميم ليكون النظام مرنًا أمام الهجمات الإلكترونية.'],['٣ التطوير','تشفير آمن ومراجعات برمجية لتحديد الثغرات وإصلاحها.'],['٤ الاختبارات','اختبار الاختراق ومسح الثغرات لتحديد أي ثغرات مفقودة.'],['٥ التنفيذ','تنفيذ الضوابط الأمنية للتأكد أن النظام آمن عند نشره.'],['٦ الصيانة','صيانة مستمرة وتقييمات منتظمة وتحديث الضوابط عند الحاجة.']];
+const WQ=[['ما الذي يُنفَّذ في مرحلة التحليل لدمج الأمن؟','فكّري في المتطلبات.','تحديد وتوثيق متطلبات الأمن السيبراني.'],['عرّفي البصمة الرقمية.','أثر يُترك عند استخدام الإنترنت.','أثر بيانات تتركينه عند استخدام الإنترنت ويراه الآخرون.'],['اذكري مثالًا على بصمة رقمية غير نشطة.','تُترك دون قصد.','تتبع الموقع، أو ملفات تعريف الارتباط، أو الإعلانات المخصصة.'],['ما الجهة المرجع الوطني للأمن السيبراني؟','حروفها NCA.','الهيئة الوطنية للأمن السيبراني.'],['ماذا يحدث أمنيًا في مرحلة الاختبارات؟','اختراق ومسح.','اختبار الاختراق ومسح الثغرات.'],['اذكري مبادرتين من مبادرات المملكة المهنية.','تعليم وتدريب.','الأكاديمية الوطنية، سايبرك، التمارين الوطنية السيبرانية.']];
+const mc=(q,a,b,c,ok,w)=>({q,o:[a,b,c].map((t,i)=>[t,i==ok,i==ok?'صحيح!':w])});
+const S=[
+['بداية',()=>{const d=E('<div class="card" style="text-align:center"><h1>🛡️ مختبر الدرع السيبراني</h1><p>الأمن السيبراني — التقنية الرقمية 3 — الصف الثالث الثانوي</p><p>اختاري عدد المجموعات:</p></div>');[2,3,4,5,6].forEach(n=>{const b=E(`<button style="background:${C[n-2]}">${n}</button>`);b.onclick=()=>{G=Array.from({length:n},(_,i)=>({n:'م'+(i+1),p:0}));AW={};bar();go(1)};d.append(b,' ')});return d}],
+['الأهداف',()=>{const d=E('<div><h2>🎯 أهداف التعلم</h2></div>');['أوضّح خطوات دمج الأمن السيبراني في دورة حياة النظام.','أتعرّف جهود المملكة والهيئة الوطنية للأمن السيبراني.','أميّز بين البصمة الرقمية النشطة وغير النشطة.'].forEach((t,i)=>d.append(E(`<div class="card" style="background:${C[i]};color:var(--n);font-weight:700">${t}</div>`)));d.append(E('<div class="card">كل مجموعة تجمع النقاط بالإجابة الصحيحة؛ الصحيحة تُسجَّل بزر «نقطة لـ».</div>'));return d}],
+['تقويم قبلي',()=>{const d=E('<div><h2>🔍 تقويم قبلي</h2></div>');d.append(Q({q:'ما المقصود بالأمن السيبراني؟',h:'حماية من الاختراق.',a:'حماية الشبكات والأنظمة ومكوناتها وبياناتها من الاختراق والتعطيل والاستغلال غير المشروع.'}),Q({q:'هل كل ما تفعلينه على الإنترنت يترك أثرًا؟',a:'نعم، كل عمل أو تصفح يترك بصمة رقمية.'}),Q(mc('متى يُدمج الأمن في بناء النظام؟','بعد الإطلاق فقط','في كل مراحل دورة حياته','لا حاجة له',1,'فكّري: الأمن يرافق النظام كله.')));return d}],
+['الأمن السيبراني',()=>{const d=E('<div><h2>ما الأمن السيبراني؟</h2><div class="card">حماية الشبكات وأنظمة تقنية المعلومات ومكوناتها وبياناتها من أي اختراق أو تعطيل أو تعديل أو استغلال غير مشروع.</div></div>');d.append(grid([['الهيئة الوطنية للأمن السيبراني NCA','جهة مختصة بموجب أمر ملكي، وهي المرجع الوطني في شؤون الأمن السيبراني.','#bfe3f8'],['المركز الأول عالميًا','حافظت المملكة على المركز الأول في مؤشر GCI لعام 2026، وصُنّفت نموذجًا يُحتذى به لدى ITU.','#bfe3f8'],['الاتحاد السعودي SAFCSP','مؤسسة وطنية تمكّن القوى المحلية في الأمن السيبراني والبرمجة والطائرات المسيّرة.','#bfe3f8']]));return d}],
+['دورة حياة النظام',()=>{const d=E('<div><h2>دمج الأمن في دورة حياة النظام</h2><p>اقلبي كل بطاقة لتعرفي ما يُنفَّذ في المرحلة.</p></div>');d.append(grid(PH));return d}],
+['المبادرات المهنية',()=>{const d=E('<div><h2>المبادرات المهنية للمملكة</h2></div>');d.append(grid([['التعليم والتدريب','برامج الأكاديمية الوطنية، ومسابقات SAFCSP، والإطار السعودي SCyber-Edu.'],['استراتيجية الأمن السيبراني','رؤية وأهداف وطنية وحماية البنية التحتية الحيوية وتعزيز التعاون الدولي.'],['الشراكات الصناعية','تعاون مع القطاع الخاص وشركات دولية لبرامج التدريب والتطوير.'],['تطوير قطاع الأمن السيبراني','سايبرك CyberIC، والتمارين الوطنية السيبرانية، وتدريب فئات المجتمع.']]));return d}],
+['البصمة الرقمية',()=>{const d=E('<div><h2>البصمة الرقمية</h2><div class="card">كل عمل أو تصفح عبر الإنترنت يترك أثرًا يسمى البصمة الرقمية (Digital footprint) يمكن للآخرين رؤيته.</div></div>');d.append(grid([['النشطة Active — بإرادتك','منشورات فيسبوك وإنستجرام وتويتر، ونماذج الاشتراك بالبريد أو الرسائل.','#c4eedb'],['غير النشطة Passive — دون قصد','تطبيقات تحديد الموقع، وملفات تعريف الارتباط، وإعجاباتك وتعليقاتك التي تُستخدم لإعلانات مخصصة.','#d9c8f5']]));return d}],
+['تحدي المجموعات ١',()=>{const d=E('<div><h2>⚔️ اختيار من متعدد</h2></div>');d.append(Q(mc('أي مرحلة يُنفَّذ فيها اختبار الاختراق ومسح الثغرات؟','التصميم','الاختبارات','التنفيذ',1,'تلميح: مرحلة تكشف الثغرات.')),Q(mc('أي جهة هي المرجع الوطني للأمن السيبراني؟','الاتحاد السعودي SAFCSP','الهيئة الوطنية NCA','المعهد IMD',1,'تلميح: حروفها NCA.')));return d}],
+['تحدي المجموعات ٢',()=>{const d=E('<div><h2>⚔️ صح أم خطأ</h2></div>');const t=(q,a,w)=>({q,o:[['✓ صح',a,a?'صحيح!':w],['✗ خطأ',!a,!a?'صحيح!':w]]});d.append(Q(t('تُجرى التقييمات الأمنية المنتظمة في مرحلة الصيانة.',1,'الصيانة تشمل تقييمات أمنية منتظمة.')),Q(t('نشر صورة على إنستجرام بصمة رقمية غير نشطة.',0,'المنشورات بصمة نشطة لأنها بإرادتك.')));
+const f=E('<div class="card"><b>صوّبي الخطأ: انقري الكلمة الخاطئة</b><div id="fx"></div><div class="msg" id="fm"></div></div>');'ملفات تعريف الارتباط مثال على البصمة الرقمية النشطة'.split(' ').forEach((w,i,a)=>{const b=E(`<button class="w">${w}</button>`);b.onclick=()=>{if(w=='النشطة'){b.textContent='غير النشطة';b.className='w ok';$('fm').textContent='✓ ملفات الارتباط تُترك دون قصد';snd('ok')}else{b.className='w no';$('fm').textContent='💡 هذه الكلمة صحيحة';snd('bad')}};f.querySelector('#fx').append(b)});f.append(aw('fix'));d.append(f);return d}],
+['تحدي المجموعات ٣',()=>{const d=E('<div><h2>🧩 نشطة أم غير نشطة؟</h2></div>');[['تعبئة نموذج اشتراك بالبريد',1],['موقع يثبّت ملفات تعريف الارتباط',0],['نشر تغريدة على تويتر',1],['إعلانات مخصصة حسب إعجاباتك',0]].forEach(x=>d.append(Q({q:x[0],o:[['نشطة',x[1],x[1]?'صحيح! بإرادتك.':'تلميح: تُترك دون قصد.'],['غير نشطة',!x[1],!x[1]?'صحيح! دون قصد.':'تلميح: أنتِ من يفعلها.']]})));return d}],
+['عجلة الأسئلة',()=>{const d=E('<div style="text-align:center"><h2>🎡 عجلة الأسئلة</h2><div class="pt"></div></div>'),R=140;let r=0,s='<svg id="wh" viewBox="-150 -150 300 300">';WQ.forEach((q,i)=>{const a=i*60-90,b=a+60,p=(x,y)=>[(R*Math.cos(x*Math.PI/180)).toFixed(1),(R*Math.sin(x*Math.PI/180)).toFixed(1)],A=p(a),B=p(b),m=(a+30)*Math.PI/180;s+=`<path d="M0 0L${A}A${R} ${R} 0 0 1 ${B}Z" fill="${C[i]}" stroke="#fff" stroke-width="3" data-i="${i}" style="cursor:pointer"/><text x="${(R*.62*Math.cos(m)).toFixed(1)}" y="${(R*.62*Math.sin(m)+8).toFixed(1)}" text-anchor="middle" font-size="24" font-weight="800" fill="#1e2a5a" pointer-events="none">${i+1}</text>`});d.append(E(s+'</svg>'));
+const box=E('<div style="text-align:start;margin-top:12px"></div>'),open=i=>{box.innerHTML='';box.append(Q({q:'سؤال '+(i+1)+': '+WQ[i][0],h:WQ[i][1],a:WQ[i][2]}))};
+d.querySelectorAll('path').forEach(p=>p.onclick=()=>open(+p.dataset.i));
+const b=E('<button style="font-size:22px;margin:10px">🎡 أدِر!</button>');b.onclick=()=>{r+=1080+Math.floor(Math.random()*360);$('wh').style.transform=`rotate(${r}deg)`;snd('drum');b.disabled=1;setTimeout(()=>{b.disabled=0;open(Math.floor((((360-r%360)%360))/60));snd('ok')},4100)};d.append(b,box);return d}],
+['تقويم ختامي',()=>{const d=E('<div><h2>🏁 تقويم ختامي</h2></div>');d.append(Q(mc('ما أول مرحلة تُحدَّد فيها متطلبات الأمن؟','التحليل','التصميم','الصيانة',0,'تلميح: أول مرحلة.')),Q(mc('أي مما يلي بصمة رقمية غير نشطة؟','منشور على فيسبوك','ملفات تعريف الارتباط','نموذج اشتراك',1,'تلميح: تُترك دون قصد.')),Q(mc('أي مبادرة تتضمن البرنامج الوطني «سايبرك»؟','تطوير قطاع الأمن السيبراني','التعليم والتدريب','الاستراتيجية',0,'راجعي بطاقة المبادرات.')),Q(mc('في أي مرحلة تُحدَّث الضوابط الأمنية؟','التنفيذ','الصيانة','التحليل',1,'تلميح: بعد النشر.')));return d}],
+['النتائج والواجب',()=>{const d=E('<div><h2>🏆 النتائج</h2></div>');[...G.map((g,i)=>({...g,i}))].sort((a,b)=>b.p-a.p).forEach((g,k)=>d.append(E(`<div class="pod" style="background:${C[g.i]}">${['🥇','🥈','🥉'][k]||'⭐'} ${g.n} — ${g.p} نقطة</div>`)));
+const c=E('<button style="margin:8px 0">👏 تصفيق للجميع</button>');c.onclick=()=>snd('clap');d.append(c,E('<div class="card" style="background:var(--ye);color:var(--n);font-weight:700">📝 مهمة من الحياة اليومية: راجعي حساباتك على الإنترنت، واكتبي ٣ بصمات نشطة و٣ غير نشطة، واقترحي طريقة لحماية بياناتك وناقشيها مع أسرتك.</div>'));return d}]];
+function show(i){cur=i;const m=$('m');m.innerHTML='';qn=0;if(i>0&&!G.length){go(0);return}m.append(S[i][1]());$('sel').value=i;$('pv').disabled=i==0;$('nx').disabled=i==S.length-1;window.scrollTo(0,0);location.hash='s'+i}
+function go(i){show(Math.max(0,Math.min(S.length-1,i)))}
+S.forEach((s,i)=>$('sel').append(new Option((i+1)+'. '+s[0],i)));$('sel').onchange=e=>go(+e.target.value);$('nx').onclick=()=>go(cur+1);$('pv').onclick=()=>go(cur-1);
+addEventListener('hashchange',()=>{const n=+location.hash.slice(2);if(n!=cur&&n>=0&&n<S.length)go(n)});bar();show(0);
+</script></body></html>
